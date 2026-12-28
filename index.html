@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rajveer Khatod | Aspiring Ethical Hacker</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060a09;--panel:#0d1513;--line:#1d302a;--text:#e6f2ec;--mute:#91a89f;--green:#3dff9a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font:16px/1.7 "IBM Plex Sans",system-ui,sans-serif;
+ background-image:linear-gradient(#3dff9a08 1px,transparent 1px),linear-gradient(90deg,#3dff9a08 1px,transparent 1px);background-size:44px 44px}
+h1,h2,h3,.logo{font-family:"Chakra Petch",sans-serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.wrap{max-width:1100px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:#060a09ee;border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:14px;padding-bottom:14px}
+.logo{font-size:1.3rem;font-weight:700;color:var(--green)}
+nav ul{display:flex;flex-wrap:wrap;gap:22px;list-style:none;font-size:.95rem}
+nav ul a:hover{color:var(--green)}
+section{padding-top:80px;padding-bottom:20px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:center;min-height:82vh;padding-top:40px}
+h1{font-size:clamp(2.6rem,7vw,4.4rem);margin-bottom:10px}
+h2{font-size:2rem;margin-bottom:26px}
+h3{font-size:1.2rem;margin-bottom:6px}
+.role{color:var(--green);font-size:1.2rem;margin-bottom:16px}
+.mute{color:var(--mute)}
+.btn{display:inline-block;margin:26px 12px 0 0;padding:11px 24px;border:1px solid var(--green);border-radius:6px;font-weight:500}
+.btn.solid{background:var(--green);color:#04150c}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
+.card:hover{border-color:#3dff9a66}
+.term{font:14px/2 ui-monospace,Consolas,monospace;min-height:260px}
+.dots{color:var(--mute);border-bottom:1px solid var(--line);margin-bottom:12px;padding-bottom:6px}
+#typed{white-space:pre-wrap;color:var(--green)}
+#typed::after{content:"▋";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.tag{display:inline-block;margin-top:14px;padding:2px 12px;border:1px solid var(--line);border-radius:20px;font-size:.82rem;color:var(--green)}
+.empty{border-style:dashed}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--mute);font-size:.9rem}
+.feature{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:center;border-color:#3dff9a55}
+#dsn{width:100%;background:var(--bg);border-radius:8px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 18px}
+.filters button{background:none;color:var(--text);border:1px solid var(--line);border-radius:20px;padding:6px 18px;font:inherit;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--green);color:#04150c}
+[hidden]{display:none!important}
+#trail{position:fixed;inset:0;pointer-events:none;z-index:10}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#trail{display:none}}
+</style>
+</head>
+<body>
+<canvas id="trail" aria-hidden="true"></canvas>
+
+<header>
+<nav class="wrap">
+ <a href="#home" class="logo">Rajveer_</a>
+ <ul>
+  <li><a href="#about">About</a></li>
+  <li><a href="#skills">Skills</a></li>
+  <li><a href="#projects">Projects</a></li>
+  <li><a href="#goals">Goals</a></li>
+  <li><a href="#contact">Contact</a></li>
+ </ul>
+</nav>
+</header>
+
+<main class="wrap">
+<section class="hero" id="home">
+ <div>
+  <h1>Rajveer Khatod</h1>
+  <p class="role">Aspiring ethical hacker and roboticist</p>
+  <p class="mute">Student programmer and hardware tinkerer, also known as 0xr4jv33r.</p>
+  <a class="btn solid" href="#projects">View projects</a>
+  <a class="btn" href="#contact">Contact me</a>
+ </div>
+ <div class="card term">
+  <div class="dots">● ● ● &nbsp; rajveer@portfolio:~</div>
+  <div id="typed"></div>
+ </div>
+</section>
+
+<section id="about">
+ <h2>About me</h2>
+ <p class="mute" style="max-width:65ch;margin-bottom:24px">I build games, math visualizations, AI prototypes and DIY electronics, and I am learning ethical hacking and networking.</p>
+ <div class="grid">
+  <div class="card" data-cat=""><h3>Studies</h3><p class="mute">Class 10, ICSE: Robotics &amp; AI, Mathematics, Science, English Literature and Geography.</p></div>
+  <div class="card" data-cat=""><h3>Base</h3><p class="mute">West Bengal, India.</p></div>
+  <div class="card" data-cat=""><h3>My rule</h3><p class="mute">I only test systems I own or have permission to test.</p></div>
+ </div>
+</section>
+
+<section id="skills">
+ <h2>Skills and tools</h2>
+ <div class="grid">
+  <div class="card" data-cat=""><h3>Programming and apps</h3><p class="mute">Python (IDLE, turtle, Pygame, Ursina), Java (BlueJ, Swing), Scratch, MIT App Inventor (TinyDB, CloudDB)</p></div>
+  <div class="card" data-cat=""><h3>Electronics and optics</h3><p class="mute">Arduino Nano, Raspberry Pi, L298N motor drivers, MAX7219 LED matrices, LEDs, multi-lens optics</p></div>
+  <div class="card" data-cat=""><h3>Security and systems</h3><p class="mute">Linux, Kali Linux, Termux, Hack The Box, Android HTTP Shortcuts, basic networking</p></div>
+  <div class="card" data-cat=""><h3>AI and media</h3><p class="mute">Google Colab, Google AI Studio, Groq API, Botpress, YouTube Studio, Voicemaker, Voicebooking</p></div>
+ </div>
+</section>
+
+<section id="projects">
+ <h2>Projects</h2>
+ <div class="card feature" data-cat="games">
+  <div><h3>DSN Uplink-Downlink</h3><p class="mute">A Java Swing arcade game inspired by NASA's Deep Space Network. Fire red 0s and 1s at moving satellites and collect the green ones coming back.</p><span class="tag">Java</span></div>
+  <canvas id="dsn" width="360" height="200" aria-label="Animation of data moving between an antenna and a satellite"></canvas>
+ </div>
+ <div class="filters"><button data-f="all" aria-pressed="true">All</button><button data-f="games" aria-pressed="false">Games</button><button data-f="software" aria-pressed="false">AI and apps</button><button data-f="hardware" aria-pressed="false">Hardware</button></div>
+ <!-- TO ADD A PROJECT: copy one card, set data-cat to games, software or hardware -->
+ <div class="grid" id="list">
+  <div class="card" data-cat="games"><h3>Base-26 Alphabetical Clicker</h3><p class="mute">A cyberpunk database-virus tug-of-war, from aaa to zzz.</p><span class="tag">Scratch</span></div>
+  <div class="card" data-cat="games"><h3>Mirrored Pixel-Art Game</h3><p class="mute">32×19 grid editor with math-based snapping, an eraser and compressed save/load codes.</p><span class="tag">Scratch</span></div>
+  <div class="card" data-cat="software"><h3>Vision AI</h3><p class="mute">Chatbot prototype using Colab, AI Studio and Groq, adapted for App Inventor and Botpress.</p><span class="tag">AI</span></div>
+  <div class="card" data-cat="software"><h3>Synapse</h3><p class="mute">A mobile messaging app I worked on, including Play Store upload and debugging.</p><span class="tag">App</span></div>
+  <div class="card" data-cat="hardware"><h3>AI-Assisted Arm</h3><p class="mute">A 10-page project document on an arm for people with disabilities and other uses.</p><span class="tag">Documentation</span></div>
+  <div class="card" data-cat="hardware"><h3>Blood-Flow Heart Model</h3><p class="mute">Concept using an Arduino Nano, MAX7219 and 40 red and blue LEDs.</p><span class="tag">Arduino</span></div>
+  <div class="card" data-cat="hardware"><h3>Shoebox Projector</h3><p class="mute">Multi-lens optics research for a low-blur projector.</p><span class="tag">Optics</span></div>
+  <div class="card" data-cat="hardware"><h3>Mechanical Timetable</h3><p class="mute">Sliding bars and rotating wheels to look up a school timetable.</p><span class="tag">Concept</span></div>
+ </div>
+ <p class="mute" style="margin-top:18px">More Python and Java code coming soon.</p>
+</section>
+
+<section id="more">
+ <h2>Beyond code</h2>
+ <div class="grid">
+  <div class="card" data-cat=""><h3>YouTube</h3><p class="mute">Faceless math and geometry Shorts on my personal channel.</p></div>
+  <div class="card" data-cat=""><h3>Dandeli Triplets</h3><p class="mute">I co-manage the channel: permissions, captions and background music.</p></div>
+  <div class="card" data-cat=""><h3>On my workbench</h3><p class="mute">Turning an old HP Pavilion laptop into a NAS or utility machine, and exploring SD-card software mods for retro TV game sticks.</p></div>
+ </div>
+</section>
+
+<section id="goals">
+ <h2>Where I am heading</h2>
+ <div class="grid">
+  <div class="card" data-cat=""><h3>Next</h3><p class="mute">Board exams, then preparing for JEE.</p></div>
+  <div class="card" data-cat=""><h3>Study</h3><p class="mute">Computer science, robotics and ethical hacking.</p></div>
+  <div class="card" data-cat=""><h3>Hope</h3><p class="mute">To study at a university in Germany.</p></div>
+ </div>
+</section>
+
+<section id="contact">
+ <h2>Contact</h2>
+ <p class="mute">Want to share an idea or some advice? Get in touch.</p>
+ <!-- CHANGE THESE TWO LINKS -->
+ <a class="btn solid" href="mailto:you@example.com">Email</a>
+ <a class="btn" href="https://github.com/0xr4jv33r">GitHub</a>
+</section>
+</main>
+
+<footer>© <span id="year"></span> Rajveer Khatod</footer>
+
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Terminal typing
+const text = "$ whoami\nrajveer\n\n$ cat skills.txt\nPython, Java, Arduino, Linux\n\n$ cat goal.txt\nComputer science, robotics, ethical hacking\n\n$ ";
+const out = document.getElementById('typed');
+let i = 0;
+function type(){
+  out.textContent = text.slice(0, ++i);
+  if (i < text.length) setTimeout(type, 40);
+}
+if (still) out.textContent = text; else type();
+
+// Fading code trail
+const canvas = document.getElementById('trail');
+const ctx = canvas.getContext('2d');
+const chars = '01<>/{}#$;';
+let bits = [], lastX = 0, lastY = 0;
+function size(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+addEventListener('resize', size);
+size();
+addEventListener('pointermove', e => {
+  if (still || Math.hypot(e.clientX - lastX, e.clientY - lastY) < 14) return;
+  lastX = e.clientX; lastY = e.clientY;
+  bits.push({x: lastX + 8, y: lastY + 18, c: chars[Math.random() * chars.length | 0], life: 1});
+});
+(function draw(){
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.font = '15px monospace';
+  bits.forEach(b => {
+    ctx.fillStyle = `rgba(61,255,154,${b.life})`;
+    ctx.fillText(b.c, b.x, b.y);
+    b.y += .6;
+    b.life -= .025;
+  });
+  bits = bits.filter(b => b.life > 0);
+  requestAnimationFrame(draw);
+})();
+
+// Project filters
+const buttons = document.querySelectorAll('.filters button');
+buttons.forEach(btn => btn.addEventListener('click', () => {
+  buttons.forEach(b => b.setAttribute('aria-pressed', b === btn));
+  document.querySelectorAll('#list .card').forEach(c =>
+    c.hidden = btn.dataset.f !== 'all' && c.dataset.cat !== btn.dataset.f);
+}));
+
+// DSN mini animation
+const d = document.getElementById('dsn').getContext('2d');
+let t = 0;
+function dsn(){
+  d.clearRect(0, 0, 360, 200);
+  const sx = 270 + Math.sin(t / 60) * 50, sy = 40;
+  d.strokeStyle = '#e6f2ec'; d.lineWidth = 3;
+  d.beginPath(); d.arc(55, 150, 28, .2, Math.PI * 1.3); d.moveTo(55, 178); d.lineTo(55, 195); d.stroke();
+  d.strokeRect(sx - 8, sy - 8, 16, 16);
+  d.strokeRect(sx - 32, sy - 5, 18, 10);
+  d.strokeRect(sx + 14, sy - 5, 18, 10);
+  d.font = '16px monospace';
+  for (let k = 0; k < 5; k++) {
+    const p = (t / 150 + k / 5) % 1;
+    d.fillStyle = '#ff5c6c'; d.fillText(k % 2, 60 + (sx - 60) * p, 140 + (sy - 140) * p);
+    d.fillStyle = '#3dff9a'; d.fillText((k + 1) % 2, sx + (80 - sx) * p, sy + 12 + (160 - sy) * p);
+  }
+  t++;
+  if (!still) requestAnimationFrame(dsn);
+}
+dsn();
+</script>
+</body>
+</html>
