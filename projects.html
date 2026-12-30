@@ -116,11 +116,11 @@ body::after{content:"";position:fixed;left:0;right:0;top:-120px;height:120px;bac
 <main class="wrap">
 <section id="projects" class="reveal in">
  <h2>Projects</h2>
- <div class="card feature reveal" data-cat="Java Game">
+ <div class="card feature reveal" id="featured-project" data-cat="Java Game">
   <div>
-   <h3>DSN Uplink-Downlink</h3>
-   <p class="mute">A Java Swing arcade game inspired by NASA's Deep Space Network. Fire red 0s and 1s at moving satellites and collect the green ones coming back.</p>
-   <span class="tag">Java Game</span>
+   <h3 id="featured-title">DSN Uplink-Downlink</h3>
+   <p class="mute" id="featured-desc">A Java Swing arcade game inspired by NASA's Deep Space Network. Fire red 0s and 1s at moving satellites and collect the green ones coming back.</p>
+   <span class="tag" id="featured-tag">Java Game</span>
   </div>
   <canvas id="dsn" width="360" height="200" aria-label="Animation of data moving between an antenna and a satellite"></canvas>
  </div>
@@ -144,6 +144,7 @@ body::after{content:"";position:fixed;left:0;right:0;top:-120px;height:120px;bac
 <script>
 const SHEET_ID_PUB = "2PACX-1vQwSYrbCyhiVIIJj9UpLq-7rTnRdp_l_Ww8bFqmquTYEqkmEahvJFbbte2lnMd4QfyPqiPpPDc3STJb";
 const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/e/${SHEET_ID_PUB}/pub?gid=0&single=true&output=csv`;
+const FEATURED_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQwSYrbCyhiVIIJj9UpLq-7rTnRdp_l_Ww8bFqmquTYEqkmEahvJFbbte2lnMd4QfyPqiPpPDc3STJb/pub?gid=816323052&single=true&output=csv";
 const SHEET_GVIZ_URL = `https://docs.google.com/spreadsheets/d/e/${SHEET_ID_PUB}/gviz/tq?tqx=out:json&gid=0`;
 
 const FALLBACK_PROJECTS = [
@@ -355,6 +356,37 @@ function renderProjects(projects, notice = '') {
   applyFilter(activeFilter);
 }
 
+async function loadFeatured() {
+  try {
+    const res = await fetch(FEATURED_CSV_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error('Featured HTTP ' + res.status);
+    const rows = parseCSV(await res.text()).slice(1).filter(r => r[0]);
+    if (!rows.length) return;
+
+    const [title, desc, tag, link, anim] = rows[0];
+    const box = document.getElementById('featured-project');
+    document.getElementById('featured-title').textContent = title;
+    document.getElementById('featured-desc').textContent = desc || '';
+    const tagEl = document.getElementById('featured-tag');
+    tagEl.textContent = tag || '';
+    tagEl.hidden = !tag;
+    if (tag) box.dataset.cat = tag;
+
+    if (link) {
+      box.style.cursor = 'pointer';
+      box.onclick = (e) => {
+        if (e.target.closest('canvas')) return;
+        window.open(link, '_blank', 'noopener,noreferrer');
+      };
+    }
+
+    const canvasEl = document.getElementById('dsn');
+    if (canvasEl) canvasEl.hidden = (anim || '').toLowerCase() === 'none';
+  } catch (err) {
+    console.warn('Featured sheet fetch failed, keeping default:', err);
+  }
+}
+
 async function loadProjects() {
   try {
     const res = await fetch(SHEET_CSV_URL, { cache: 'no-store' });
@@ -391,6 +423,8 @@ async function loadProjects() {
     );
   }
 }
+
+loadFeatured();
 loadProjects();
 
 const dsnEl = document.getElementById('dsn');
