@@ -3,69 +3,703 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rajveer Khatod | Aspiring Ethical Hacker</title>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<title>0xr4jv33r // Rajveer Khatod</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,700;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050908;
+  --panel:rgba(11,21,18,.82);
+  --panel-solid:#0c1613;
+  --line:rgba(61,255,154,.18);
+  --line-strong:rgba(61,255,154,.55);
+  --text:#e9f6ef;
+  --mute:#8da89e;
+  --green:#3dff9a;
+  --mint:#b9ffde;
+  --cyan:#42f5d4;
+  --accent:var(--green);
+  --accent-glow:rgba(61,255,154,.38);
+  --radius:16px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+body[data-theme="phosphor"]{--accent:#3dff9a;--accent-glow:rgba(61,255,154,.38)}
+body[data-theme="crimson"]{--accent:#ff4d6d;--accent-glow:rgba(255,77,109,.38)}
+body[data-theme="amber"]{--accent:#ffb84d;--accent-glow:rgba(255,184,77,.38)}
+body[data-theme="ice"]{--accent:#42e8ff;--accent-glow:rgba(66,232,255,.38)}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font:16px/1.68 "IBM Plex Sans",system-ui,sans-serif;
+  min-height:100vh;
+  overflow-x:clip;
+  cursor:none;
+}
+@media (pointer:coarse){body{cursor:auto}.cursor-rig{display:none!important}}
+::selection{background:var(--accent);color:#04130b}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+
+/* Background shader & vignette */
+#cosmos{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.vignette{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 35%,transparent 48%,rgba(2,5,4,.78) 100%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);
+}
+
+/* Custom reticle cursor */
+.cursor-rig{position:fixed;inset:0;pointer-events:none;z-index:40}
+.cursor-dot,.cursor-ring,.cursor-label{position:fixed;top:0;left:0;transform:translate(-50%,-50%);pointer-events:none;will-change:transform}
+.cursor-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.cursor-ring{
+  width:38px;height:38px;border-radius:50%;
+  border:1.5px solid var(--accent);
+  box-shadow:0 0 18px var(--accent-glow),inset 0 0 12px var(--accent-glow);
+  transition:width .2s var(--ease),height .2s var(--ease),border-radius .2s var(--ease),border-color .2s var(--ease),opacity .2s ease;
+}
+.cursor-ring.is-hover{width:58px;height:58px;border-style:dashed}
+.cursor-ring.is-down{width:22px;height:22px;background:var(--accent-glow)}
+.cursor-label{
+  font:10px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;
+  color:#04130b;background:var(--accent);padding:3px 7px;border-radius:4px;
+  opacity:0;margin-left:34px;margin-top:-26px;transition:opacity .15s ease;
+}
+.cursor-label.show{opacity:1}
+
+/* Top HUD bar */
+header{
+  position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  background:rgba(5,9,8,.74);
+  border-bottom:1px solid var(--line);
+}
+.ticker{
+  overflow:hidden;border-bottom:1px solid rgba(255,255,255,.06);
+  background:rgba(2,5,4,.75);font:11px/1.8 "IBM Plex Mono",monospace;
+  color:var(--accent);letter-spacing:.08em;white-space:nowrap;
+}
+.ticker-track{display:inline-flex;gap:36px;animation:marquee 26s linear infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.nav-wrap{
+  max-width:1240px;margin:0 auto;padding:12px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Chakra Petch",sans-serif;font-weight:700;letter-spacing:.04em}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  border:1px solid var(--accent);background:rgba(61,255,154,.08);
+  color:var(--accent);box-shadow:0 0 18px var(--accent-glow);
+  font-family:"IBM Plex Mono",monospace;font-size:13px;
+}
+.brand small{display:block;font:10px/1 "IBM Plex Mono",monospace;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
+nav ul{display:flex;gap:22px;list-style:none;font-size:.92rem}
+nav a{position:relative;padding:4px 0;color:var(--mute);transition:color .2s}
+nav a:hover,nav a.active{color:var(--text)}
+nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease);
+}
+nav a:hover::after,nav a.active::after{transform:scaleX(1)}
+.hud-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.swatch-row{display:flex;gap:5px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(0,0,0,.35)}
+.swatch{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.35);cursor:pointer;transition:transform .2s var(--ease)}
+.swatch:hover{transform:scale(1.25)}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 2px #050908,0 0 0 3.5px #fff}
+#progressBar{
+  height:2.5px;width:0;
+  background:linear-gradient(90deg,var(--cyan),var(--accent),var(--mint));
+  box-shadow:0 0 14px var(--accent);
+}
+
+/* Side radar rail */
+.rail{
+  position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:20;
+  display:flex;flex-direction:column;gap:12px;padding:10px 7px;
+  border-radius:999px;background:rgba(8,15,13,.72);border:1px solid var(--line);
+  backdrop-filter:blur(10px);
+}
+.rail a{
+  width:11px;height:11px;border-radius:50%;border:1px solid var(--accent);
+  position:relative;transition:transform .25s var(--ease),background .25s;
+}
+.rail a.active{background:var(--accent);transform:scale(1.35);box-shadow:0 0 12px var(--accent)}
+.rail a::before{
+  content:attr(data-tip);position:absolute;right:22px;top:50%;
+  transform:translateY(-50%) translateX(6px);opacity:0;pointer-events:none;
+  font:10px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--panel-solid);border:1px solid var(--line-strong);color:var(--accent);
+  padding:5px 8px;border-radius:6px;white-space:nowrap;transition:all .2s var(--ease);
+}
+.rail a:hover::before{opacity:1;transform:translateY(-50%) translateX(0)}
+@media (max-width:900px){.rail{display:none}}
+
+/* Layout */
+main{position:relative;z-index:5;max-width:1240px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;position:relative}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.eyebrow{font:11px/1 "IBM Plex Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+h1,h2,h3{font-family:"Chakra Petch",sans-serif;letter-spacing:.01em}
+h2{font-size:clamp(1.7rem,3.4vw,2.55rem)}
+.mute{color:var(--mute)}
+
+/* Hero */
+.hero{
+  min-height:calc(100vh - 84px);
+  display:grid;grid-template-columns:1.15fr .95fr;gap:42px;align-items:center;
+  padding:44px 0 64px;
+}
+.hero > div{min-width:0}
+@media (max-width:960px){.hero{grid-template-columns:1fr;min-height:auto}}
+.hero-top{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:18px;min-width:0}
+.title-slot{flex:1 1 auto;min-width:0}
+.holo-wrap{
+  position:relative;width:132px;height:132px;flex:0 0 auto;
+  display:grid;place-items:center;
+}
+.holo-ring{
+  position:absolute;inset:0;border-radius:50%;
+  border:1px dashed var(--accent);opacity:.55;
+  animation:spinSlow 18s linear infinite;
+}
+.holo-ring::after{
+  content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 12px var(--accent);
+}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.holo-core{
+  position:relative;width:112px;height:112px;border-radius:50%;overflow:hidden;
+  border:2px solid var(--accent);box-shadow:0 0 32px var(--accent-glow),inset 0 0 22px var(--accent-glow);
+  background:radial-gradient(circle at 30% 25%,rgba(61,255,154,.25),#07100d 72%);
+}
+.holo-core img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.holo-core .bw{filter:grayscale(1) contrast(1.4);mix-blend-mode:screen;animation:holoJitter 3.2s steps(2) infinite}
+@keyframes holoJitter{0%,92%,100%{transform:translate(0,0)}94%{transform:translate(-3px,1px)}96%{transform:translate(3px,-2px)}}
+
+h1{
+  font-size:clamp(2.5rem,6.2vw,4.5rem);line-height:1.03;
+  display:inline-block;max-width:100%;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  background:linear-gradient(120deg,#ffffff 0%,var(--accent) 45%,var(--mint) 75%,#ffffff 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 7s ease-in-out infinite;
+}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.role{font-family:"Chakra Petch",sans-serif;font-size:1.25rem;color:var(--accent);margin-bottom:10px}
+.lead{max-width:56ch;color:var(--mute);font-size:1.04rem}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.btn{
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;
+  padding:12px 24px;border-radius:10px;border:1px solid var(--accent);
+  font-weight:600;font-size:.95rem;cursor:pointer;
+  transition:transform .18s var(--ease),box-shadow .25s var(--ease),background .25s;
+}
+.btn.primary{background:var(--accent);color:#04130b;box-shadow:0 0 24px var(--accent-glow)}
+.btn.ghost{background:rgba(255,255,255,.02);color:var(--text)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px var(--accent-glow)}
+.btn:active{transform:scale(.94)!important}
+
+.metrics{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px;max-width:560px;
+}
+.metric{
+  padding:14px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);
+}
+.metric strong{display:block;font:700 1.45rem/1.1 "Chakra Petch",sans-serif;color:var(--accent)}
+.metric span{font:11px/1.4 "IBM Plex Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+
+/* Linux terminal card */
+.console{
+  background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--radius);
+  box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 40px rgba(61,255,154,.08);
+  overflow:hidden;display:flex;flex-direction:column;min-height:300px;
+}
+.console-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px;background:rgba(0,0,0,.38);border-bottom:1px solid var(--line);
+  font:12px/1 "IBM Plex Mono",monospace;color:var(--mute);
+}
+.lights{display:flex;gap:7px}
+.lights i{width:11px;height:11px;border-radius:50%;display:block}
+.lights i:nth-child(1){background:#ff5f56}.lights i:nth-child(2){background:#ffbd2e}.lights i:nth-child(3){background:#27c93f}
+.console-body{padding:20px;font:14px/1.9 "IBM Plex Mono",monospace;flex:1;white-space:pre-wrap;color:var(--accent)}
+.console-body::after{content:"▋";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Orbit Constellation Explore Deck */
+.orbit-arena{
+  position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;
+  padding:32px;border-radius:22px;background:var(--panel);border:1px solid var(--line);
+  overflow:hidden;
+}
+@media (max-width:900px){.orbit-arena{grid-template-columns:1fr}}
+.orbit-stage{
+  position:relative;height:410px;display:grid;place-items:center;
+  background:radial-gradient(circle at center,rgba(61,255,154,.12),transparent 65%);
+  border-radius:16px;border:1px dashed rgba(61,255,154,.22);
+}
+.orbit-ring{
+  position:absolute;width:290px;height:290px;border-radius:50%;
+  border:1px solid rgba(61,255,154,.22);
+}
+.orbit-hub{
+  position:relative;z-index:2;width:124px;height:124px;border-radius:50%;
+  display:grid;place-items:center;text-align:center;padding:12px;
+  background:radial-gradient(circle at 30% 25%,var(--accent),#0a2619 85%);
+  color:#04130b;font-family:"Chakra Petch",sans-serif;font-weight:700;
+  box-shadow:0 0 40px var(--accent-glow);cursor:pointer;
+  transition:transform .25s var(--ease);
+}
+.orbit-hub:hover{transform:scale(1.07)}
+.orbit-hub:active{transform:scale(.94)}
+.orbit-node{
+  position:absolute;z-index:3;width:136px;padding:14px 12px;border-radius:14px;
+  background:var(--panel-solid);border:1px solid var(--line);text-align:center;
+  cursor:pointer;transition:border-color .25s,box-shadow .25s,color .25s;
+}
+.orbit-node strong{display:block;font-family:"Chakra Petch",sans-serif;font-size:1.05rem}
+.orbit-node span{font:10px/1.3 "IBM Plex Mono",monospace;color:var(--mute)}
+.orbit-node.is-active{
+  border-color:var(--accent);box-shadow:0 0 28px var(--accent-glow);color:var(--accent);
+}
+.orbit-node[data-idx="0"]{transform:translate(0,-148px)}
+.orbit-node[data-idx="1"]{transform:translate(152px,0)}
+.orbit-node[data-idx="2"]{transform:translate(0,148px)}
+.orbit-node[data-idx="3"]{transform:translate(-152px,0)}
+
+.inspector{
+  padding:26px;border-radius:16px;background:rgba(4,9,7,.72);
+  border:1px solid var(--line-strong);display:flex;flex-direction:column;gap:16px;
+}
+.inspector-top{display:flex;justify-content:space-between;align-items:center;font:11px/1 "IBM Plex Mono",monospace;color:var(--accent)}
+.inspector h3{font-size:1.85rem}
+.tag-row{display:flex;gap:8px;flex-wrap:wrap}
+.tag-pill{font:11px/1 "IBM Plex Mono",monospace;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+
+/* Contact & Footer */
+.card{
+  position:relative;padding:26px;border-radius:var(--radius);
+  background:var(--panel);border:1px solid var(--line);
+  transform-style:preserve-3d;transition:transform .35s var(--ease),border-color .25s,box-shadow .25s;
+  overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(61,255,154,.14),transparent 55%);
+  opacity:0;transition:opacity .25s;
+}
+.card:hover{border-color:var(--line-strong);box-shadow:0 20px 44px rgba(0,0,0,.45)}
+.card:hover::before{opacity:1}
+
+.contact-box{
+  padding:34px;border-radius:22px;background:var(--panel);border:1px solid var(--line-strong);
+}
+.copy-toast{
+  margin-left:10px;font:12px/1 "IBM Plex Mono",monospace;color:var(--accent);opacity:0;transition:opacity .25s;
+}
+.copy-toast.show{opacity:1}
+footer{
+  position:relative;z-index:5;max-width:1240px;margin:40px auto 0;
+  padding:28px 24px 56px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
+  font:13px/1.6 "IBM Plex Mono",monospace;color:var(--mute);
+}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
-<body>
-<canvas id="ambient" aria-hidden="true"></canvas>
-<canvas id="trail" aria-hidden="true"></canvas>
-<div id="scrollPercent" aria-hidden="true">00%</div>
-<header id="siteHeader">
-<div class="hud-strip" aria-hidden="true">
- <div class="hud-track">
-  <span>SYS://0XR4JV33R</span><span>NET://ACTIVE</span><span>MODE://DEFENSIVE</span><span>GRID://SYNCED</span>
-  <span>SYS://0XR4JV33R</span><span>NET://ACTIVE</span><span>MODE://DEFENSIVE</span><span>GRID://SYNCED</span>
- </div>
+<body data-theme="phosphor">
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<div class="cursor-rig" aria-hidden="true">
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-label" id="cursorLabel">OPEN</div>
 </div>
-<nav class="wrap">
- <a href="index.html" class="logo"><h5>This Website is not made with AI :)</h5></a>
- <ul>
-  <li><a href="about.html">About</a></li>
-  <li><a href="skills.html">Skills</a></li>
-  <li><a href="projects.html">Projects</a></li>
-  <li><a href="goals.html">Goals</a></li>
-  <li><a href="#contact">Contact</a></li>
- </ul>
-</nav>
-<div id="scrollBar" aria-hidden="true"></div>
-</header>
-<main class="wrap">
-<section class="hero" id="home">
- <div>
-  <div class="hero-head">
-   <div class="portrait-wrap" aria-hidden="true">
-    <span class="deco-bubble deco-back-1"></span><span class="deco-bubble deco-back-2"></span>
-    <div class="portrait-bubble" id="portraitBubble">
-     <img class="portrait-bw" src="portrait-bw.png" alt="" onerror="this.style.display='none'">
-     <img class="portrait-color" src="portrait-color.png" alt="" onerror="this.style.display='none'">
+
+<aside class="rail" aria-label="Section radar">
+  <a href="#hero" data-tip="Hero" class="active"></a>
+  <a href="#explore" data-tip="Orbit Deck"></a>
+  <a href="#contact" data-tip="Contact"></a>
+</aside>
+
+<header>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>SYS://0XR4JV33R</span><span>SCOPE://AUTHORIZED-ONLY</span><span>STACK://PYTHON·JAVA·LINUX·ARDUINO</span>
+      <span>GRID://SYNCHRONIZED</span>
+      <span>SYS://0XR4JV33R</span><span>SCOPE://AUTHORIZED-ONLY</span><span>STACK://PYTHON·JAVA·LINUX·ARDUINO</span>
+      <span>GRID://SYNCHRONIZED</span>
     </div>
-    <span class="deco-bubble deco-front-1"></span><span class="deco-bubble deco-front-2"></span>
-   </div>
-   <h1 id="heroName" data-text="Rajveer Khatod">Rajveer Khatod</h1>
   </div>
-  <p class="role">Aspiring ethical hacker and Security Engineer</p>
-  <p class="mute">Student programmer and hardware tinkerer, also known as 0xr4jv33r.</p>
-  <a class="btn solid magnetic" href="projects.html">View projects</a><a class="btn magnetic" href="#contact">Contact me</a>
- </div>
- <div class="card term"><div class="dots">● ● ● &nbsp; rajveer@portfolio:~</div><div id="typed"></div></div>
-</section>
-<section id="explore" class="reveal">
- <h2>Explore</h2>
- <div class="grid">
-  <a class="card card-link reveal tilt-card" href="about.html"><h3>About &rarr;</h3><p class="mute">Studies, rules, YouTube channels, and what is on my workbench.</p></a>
-  <a class="card card-link reveal tilt-card" href="skills.html"><h3>Skills &rarr;</h3><p class="mute">Programming, electronics, optics, Linux, security, and AI tools.</p></a>
-  <a class="card card-link reveal tilt-card" href="projects.html"><h3>Projects &rarr;</h3><p class="mute">DSN Uplink-Downlink, Scratch games, Vision AI, Arduino concepts, and more.</p></a>
-  <a class="card card-link reveal tilt-card" href="goals.html"><h3>Goals &rarr;</h3><p class="mute">Where I am heading after board exams and JEE.</p></a>
- </div>
-</section>
-<section id="contact" class="reveal">
- <h2>Contact</h2>
- <p class="mute">Want to share an idea or some advice? Get in touch.</p>
- <a class="btn solid magnetic" href="mailto:rajveerkhattodvis@gmail.com">Email</a><a class="btn magnetic" href="https://github.com/0xrajveer">GitHub</a>
-</section>
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">0xR</div>
+      <div>Rajveer Khatod<small>This website is not made with AI :)</small></div>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="about.html" data-cursor="ABOUT">About</a></li>
+        <li><a href="skills.html" data-cursor="SKILLS">Skills</a></li>
+        <li><a href="projects.html" data-cursor="BUILDS">Projects</a></li>
+        <li><a href="goals.html" data-cursor="ROADMAP">Goals</a></li>
+        <li><a href="#contact" data-cursor="PING">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="hud-controls">
+      <div class="swatch-row" role="group" aria-label="Accent color">
+        <button class="swatch" data-theme="phosphor" style="background:#3dff9a" aria-pressed="true" title="Phosphor Green"></button>
+        <button class="swatch" data-theme="ice" style="background:#42e8ff" aria-pressed="false" title="Ice Cyan"></button>
+        <button class="swatch" data-theme="amber" style="background:#ffb84d" aria-pressed="false" title="Amber CRT"></button>
+        <button class="swatch" data-theme="crimson" style="background:#ff4d6d" aria-pressed="false" title="Crimson Alert"></button>
+      </div>
+    </div>
+  </div>
+  <div id="progressBar" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div>
+      <div class="hero-top">
+        <div class="holo-wrap">
+          <div class="holo-ring"></div>
+          <div class="holo-core">
+            <img src="portrait-color.png" alt="Rajveer Khatod" onerror="this.style.display='none'">
+            <img class="bw" src="portrait-bw.png" alt="" aria-hidden="true" onerror="this.style.display='none'">
+          </div>
+        </div>
+        <div class="title-slot">
+          <div class="eyebrow">IDENTITY VERIFIED // 0XR4JV33R</div>
+          <h1 id="scrambleTitle" data-text="Rajveer Khatod">Rajveer Khatod</h1>
+        </div>
+      </div>
+      <p class="role">Aspiring ethical hacker and Security Engineer</p>
+      <p class="lead">Student programmer and hardware tinkerer building Android apps, games, AI prototypes, and circuits. Defensive mindset first—only testing systems I own or have explicit permission to touch.</p>
+      <div class="cta-row">
+        <a class="btn primary magnetic" href="projects.html" data-cursor="LAUNCH">View projects</a>
+        <a class="btn ghost magnetic" href="#contact" data-cursor="PING">Contact me</a>
+      </div>
+      <div class="metrics">
+        <div class="metric"><strong data-count="4">0</strong><span>Core Tracks</span></div>
+        <div class="metric"><strong data-count="12">0</strong><span>Tools &amp; Boards</span></div>
+        <div class="metric"><strong>100%</strong><span>In-Scope Ethics</span></div>
+      </div>
+    </div>
+
+    <div class="console" aria-label="Linux terminal">
+      <div class="console-bar">
+        <div class="lights"><i></i><i></i><i></i></div>
+        <span>rajveer@portfolio:~</span>
+        <span id="clock">00:00:00</span>
+      </div>
+      <div class="console-body" id="typed"></div>
+    </div>
+  </section>
+
+  <section id="explore" class="reveal">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">PLAYABLE NAVIGATION</div>
+        <h2>Explore Constellation</h2>
+      </div>
+    </div>
+
+    <div class="orbit-arena" id="orbitArena">
+      <div class="orbit-stage" id="orbitStage">
+        <div class="orbit-ring" aria-hidden="true"></div>
+        <button class="orbit-hub" id="orbitHub" type="button" data-cursor="CYCLE">
+          <div>NEXT<br><small style="font-family:'IBM Plex Mono',monospace;font-weight:400">CLICK TO CYCLE</small></div>
+        </button>
+
+        <button class="orbit-node is-active" type="button" data-idx="0" data-href="about.html"
+          data-code="NODE // 01" data-title="About"
+          data-desc="Studies, rules, YouTube channels, and what is on my workbench."
+          data-tags="ICSE Class 10,Ethics,Shorts,HP NAS">
+          <strong>About</strong><span>Studies &amp; rules</span>
+        </button>
+
+        <button class="orbit-node" type="button" data-idx="1" data-href="skills.html"
+          data-code="NODE // 02" data-title="Skills"
+          data-desc="Programming, electronics, optics, Linux, security, and AI tools."
+          data-tags="Python,Java,Arduino,Kali Linux">
+          <strong>Skills</strong><span>Stack &amp; labs</span>
+        </button>
+
+        <button class="orbit-node" type="button" data-idx="2" data-href="projects.html"
+          data-code="NODE // 03" data-title="Projects"
+          data-desc="DSN Uplink-Downlink, Scratch games, Vision AI, Arduino concepts, and more."
+          data-tags="Java Swing,Scratch,Sheets API,Apps">
+          <strong>Projects</strong><span>Live builds</span>
+        </button>
+
+        <button class="orbit-node" type="button" data-idx="3" data-href="goals.html"
+          data-code="NODE // 04" data-title="Goals"
+          data-desc="Where I am heading after board exams and JEE."
+          data-tags="Boards,JEE,Robotics,Germany">
+          <strong>Goals</strong><span>Roadmap</span>
+        </button>
+      </div>
+
+      <aside class="inspector" aria-live="polite">
+        <div class="inspector-top">
+          <span id="inspCode">NODE // 01</span>
+        </div>
+        <h3 id="inspTitle">About</h3>
+        <p class="mute" id="inspDesc">Studies, rules, YouTube channels, and what is on my workbench.</p>
+        <div class="tag-row" id="inspTags"></div>
+        <div class="cta-row" style="margin-top:4px">
+          <a class="btn primary magnetic" id="inspLink" href="about.html" data-cursor="ENTER">Open About →</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <div class="contact-box">
+      <div class="eyebrow">OPEN CHANNEL</div>
+      <h2>Contact</h2>
+      <p class="mute">Want to share an idea, critique a build, or swap study notes? Reach out directly.</p>
+      <div class="cta-row">
+        <a class="btn primary magnetic" href="mailto:rajveerkhattodvis@gmail.com" data-cursor="MAIL">Email</a>
+        <button class="btn ghost magnetic" id="copyMailBtn" type="button" data-cursor="COPY">Copy address</button>
+        <a class="btn ghost magnetic" href="https://github.com/0xrajveer" target="_blank" rel="noopener noreferrer" data-cursor="GIT">GitHub</a>
+        <span class="copy-toast" id="copyToast">Copied!</span>
+      </div>
+    </div>
+  </section>
 </main>
-<footer>© <span id="year"></span> Rajveer Khatod</footer>
-<script src="effects.js" defer></script>
+
+<footer>
+  <span>© <span id="year"></span> Rajveer Khatod</span>
+  <span>Built with pure HTML, CSS &amp; JS</span>
+</footer>
+
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = matchMedia('(pointer: coarse)').matches;
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Theme swatches
+  const swatches = [...document.querySelectorAll('.swatch')];
+  function setTheme(name) {
+    document.body.dataset.theme = name;
+    swatches.forEach(s => s.setAttribute('aria-pressed', String(s.dataset.theme === name)));
+  }
+  swatches.forEach(s => s.addEventListener('click', () => setTheme(s.dataset.theme)));
+
+  // Clock
+  const clockEl = document.getElementById('clock');
+  const tickClock = () => { clockEl.textContent = new Date().toTimeString().slice(0, 8); };
+  tickClock(); setInterval(tickClock, 1000);
+
+  // Title scramble (fixed-width lock so the page never shifts)
+  const titleEl = document.getElementById('scrambleTitle');
+  const origTitle = titleEl.dataset.text;
+  const glyphs = '01<>/_#@$*[]';
+  let scrambleTimer = null;
+  function lockTitleWidth() {
+    titleEl.style.width = '';
+    const w = Math.ceil(titleEl.getBoundingClientRect().width);
+    if (w > 0) titleEl.style.width = `${w}px`;
+  }
+  lockTitleWidth();
+  addEventListener('resize', lockTitleWidth);
+  function scramble() {
+    if (reduced) return;
+    clearInterval(scrambleTimer);
+    lockTitleWidth();
+    let f = 0;
+    scrambleTimer = setInterval(() => {
+      titleEl.textContent = origTitle.split('').map((c, i) =>
+        c === ' ' ? ' ' : i < f / 2 ? c : glyphs[(Math.random() * glyphs.length) | 0]
+      ).join('');
+      if (++f > origTitle.length * 2 + 2) {
+        titleEl.textContent = origTitle;
+        clearInterval(scrambleTimer);
+      }
+    }, 30);
+  }
+  titleEl.addEventListener('pointerenter', scramble);
+  setTimeout(scramble, 300);
+
+  // Count-up metrics
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = +el.dataset.count;
+    let cur = 0;
+    const step = () => {
+      cur += Math.max(1, Math.ceil((target - cur) / 8));
+      el.textContent = cur;
+      if (cur < target) requestAnimationFrame(step);
+    };
+    setTimeout(step, 400);
+  });
+
+  // Simple typed Linux terminal
+  const typedEl = document.getElementById('typed');
+  const termScript = '$ whoami\nrajveer\n\n$ cat skills.txt\nPython, Java, Arduino, Linux\n\n$ cat goal.txt\nComputer science, robotics, ethical hacking\n\n$ ';
+  let tIdx = 0;
+  function typeTerm() {
+    typedEl.textContent = termScript.slice(0, ++tIdx);
+    if (tIdx < termScript.length) setTimeout(typeTerm, reduced ? 0 : 28);
+  }
+  typeTerm();
+
+  // Orbit Constellation Deck (always orbiting, single view)
+  const nodes = [...document.querySelectorAll('.orbit-node')];
+  const hub = document.getElementById('orbitHub');
+  const inspCode = document.getElementById('inspCode');
+  const inspTitle = document.getElementById('inspTitle');
+  const inspDesc = document.getElementById('inspDesc');
+  const inspTags = document.getElementById('inspTags');
+  const inspLink = document.getElementById('inspLink');
+
+  let activeIdx = 0, orbitAngle = 0;
+  function selectNode(idx, open = false) {
+    activeIdx = ((idx % nodes.length) + nodes.length) % nodes.length;
+    const n = nodes[activeIdx];
+    nodes.forEach((el, i) => el.classList.toggle('is-active', i === activeIdx));
+    inspCode.textContent = n.dataset.code;
+    inspTitle.textContent = n.dataset.title;
+    inspDesc.textContent = n.dataset.desc;
+    inspTags.innerHTML = n.dataset.tags.split(',').map(t => `<span class="tag-pill">${t}</span>`).join('');
+    inspLink.href = n.dataset.href;
+    inspLink.textContent = `Open ${n.dataset.title} →`;
+    if (open) location.href = n.dataset.href;
+  }
+  nodes.forEach((n, i) => {
+    n.addEventListener('pointerenter', () => selectNode(i, false));
+    n.addEventListener('click', () => selectNode(i, true));
+  });
+  hub.addEventListener('click', () => selectNode(activeIdx + 1, false));
+  selectNode(0, false);
+
+  // Copy mail
+  document.getElementById('copyMailBtn').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('rajveerkhattodvis@gmail.com'); } catch {}
+    const toast = document.getElementById('copyToast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1600);
+  });
+
+  // Reveals & Radar Rail
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const railLinks = [...document.querySelectorAll('.rail a')];
+  const secs = railLinks.map(a => document.querySelector(a.getAttribute('href')));
+  const progressBar = document.getElementById('progressBar');
+  addEventListener('scroll', () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    progressBar.style.width = `${(scrollY / max) * 100}%`;
+    const pos = scrollY + innerHeight * 0.35;
+    let cur = 0;
+    secs.forEach((s, i) => { if (s && s.offsetTop <= pos) cur = i; });
+    railLinks.forEach((l, i) => l.classList.toggle('active', i === cur));
+  }, { passive: true });
+
+  // Magnetic buttons & 3D tilt cards
+  if (!isTouch && !reduced) {
+    document.querySelectorAll('.magnetic').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .22).toFixed(1)}px,${((e.clientY - r.top - r.height / 2) * .22).toFixed(1)}px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        card.style.setProperty('--mx', `${x}px`); card.style.setProperty('--my', `${y}px`);
+      });
+    });
+  }
+
+  // Cursor rig + Canvas Cosmos
+  const cosmos = document.getElementById('cosmos');
+  const cctx = cosmos.getContext('2d');
+  const ring = document.getElementById('cursorRing');
+  const dot = document.getElementById('cursorDot');
+  const clabel = document.getElementById('cursorLabel');
+
+  let W = cosmos.width = innerWidth, H = cosmos.height = innerHeight;
+  let mx = W / 2, my = H / 2, rx = mx, ry = my;
+  const stars = Array.from({ length: isTouch ? 36 : 80 }, () => ({
+    x: Math.random() * W, y: Math.random() * H,
+    vx: (Math.random() - .5) * .45, vy: (Math.random() - .5) * .45,
+    r: 1 + Math.random() * 1.8
+  }));
+
+  addEventListener('resize', () => { W = cosmos.width = innerWidth; H = cosmos.height = innerHeight; });
+
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
+    const target = e.target.closest('[data-cursor],a,button');
+    ring.classList.toggle('is-hover', Boolean(target));
+    const lbl = target?.dataset?.cursor;
+    clabel.textContent = lbl || '';
+    clabel.classList.toggle('show', Boolean(lbl));
+    if (lbl) clabel.style.transform = `translate(${mx}px,${my}px)`;
+  }, { passive: true });
+  addEventListener('pointerdown', () => ring.classList.add('is-down'), { passive: true });
+  addEventListener('pointerup', () => ring.classList.remove('is-down'), { passive: true });
+
+  function accentHex() { return getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#3dff9a'; }
+
+  function frame() {
+    const col = accentHex();
+    rx += (mx - rx) * .16; ry += (my - ry) * .16;
+    ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+
+    orbitAngle += .0045;
+    const rad = Math.min(156, W * .15);
+    nodes.forEach((n, i) => {
+      const ang = orbitAngle + (Math.PI * 2 * i) / nodes.length;
+      n.style.transform = `translate(${(Math.cos(ang) * rad).toFixed(1)}px,${(Math.sin(ang) * rad).toFixed(1)}px)`;
+    });
+
+    cctx.clearRect(0, 0, W, H);
+    cctx.strokeStyle = 'rgba(61,255,154,.04)';
+    for (let x = 0; x < W; x += 48) { cctx.beginPath(); cctx.moveTo(x, 0); cctx.lineTo(x, H); cctx.stroke(); }
+    for (let y = 0; y < H; y += 48) { cctx.beginPath(); cctx.moveTo(0, y); cctx.lineTo(W, y); cctx.stroke(); }
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      s.x = (s.x + s.vx + W) % W; s.y = (s.y + s.vy + H) % H;
+      cctx.fillStyle = col; cctx.globalAlpha = .45;
+      cctx.beginPath(); cctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); cctx.fill();
+      for (let j = i + 1; j < stars.length; j++) {
+        const o = stars[j], d = Math.hypot(s.x - o.x, s.y - o.y);
+        if (d < 115) {
+          cctx.strokeStyle = col; cctx.globalAlpha = (1 - d / 115) * .14;
+          cctx.beginPath(); cctx.moveTo(s.x, s.y); cctx.lineTo(o.x, o.y); cctx.stroke();
+        }
+      }
+    }
+    cctx.globalAlpha = 1;
+
+    requestAnimationFrame(frame);
+  }
+  if (!reduced) requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
